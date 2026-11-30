@@ -96,11 +96,9 @@ The [`PacketRegistry`](#networking-class-packetregistry) class contains three pa
 - `bidi_disconnect_packet(reason:String)` : Generic reason-based disconnection packet. Sent when the peer disconnects from the server, or sent by a client when disconnecting.
     <br><i class="note-indent">Note: Using `PacketCodecENetPeer.disconnect_client` will send the client this packet before disconnecting. Can be used as a "kick" packet.</i>
 - `bidi_custom_packet(data:Variant)` : Wrapper around [`Codec.VARIANT`](https://avetharun.github.io/docs/gdcodec/docs/codecs/#codec-type-variant), and [`var_to_bytes`](https://docs.godotengine.org/en/4.7/classes/class_@globalscope.html#class-globalscope-method-var-to-bytes). Sends arbitrary data to a peer.
-- `bidi_custom_with_objects_packet(data:Variant)` : Wrapper around [`Codec.VARIANT_WITH_OBJECTS`](https://avetharun.github.io/docs/gdcodec/docs/codecs/#codec-type-variant), and [`var_to_bytes_with_objects`](https://docs.godotengine.org/en/4.7/classes/class_@globalscope.html#class-globalscope-method-var-to-bytes-with-objects). Sends arbitrary data to a peer, including objects.
-    <br><i class="note-indent" style="color:red">Note: Disabled by default for security. Go to
-    <code class="language-plaintext highlighter-rouge" style="color:red">res://addons/gd_codec/networking/registry/PacketRegistry.gd</code>
-    and change
-    <code class="language-plaintext highlighter-rouge" style="color:red">EmptyCNetPacket.CODEC</code>
-    to
-    <code class="language-plaintext highlighter-rouge" style="color:red">BiDiCustomWithObjectsPacket.CODEC</code><br><i class="note-indent" style="color:red">For most cases, you will never EVER need to use this!</i></i>
-
+- `bidi_custom_with_objects_packet(data:Variant)` : Wrapper around [`Codec.VARIANT_WITH_OBJECTS`](https://avetharun.github.io/docs/gdcodec/docs/codecs/#codec-type-variant), and [`var_to_bytes_with_objects`](https://docs.godotengine.org/en/4.7/classes/class_@globalscope.html#class-globalscope-method-var-to-bytes-with-objects). Sends arbitrary data to a peer, including objects.<div class="highlight"><pre class="highlight"><code>
+    <i style="color:red">Note: Disabled by default for security.
+    Go to res://addons/gd_codec/networking/registry/PacketRegistry.gd and change
+    EmptyCNetPacket.CODEC to BiDiCustomWithObjectsPacket.CODEC
+    For most cases, you will never EVER need to use this!</i>
+    </code></pre></div>
