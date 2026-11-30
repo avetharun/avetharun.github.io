@@ -82,7 +82,25 @@ class TextPacket extends RefCounted:
 	var text : String
 	func _init(p_text : String) -> void:
 		self.text = p_text
+
+## Inside res://addons/gd_codec/packets.gd:
+
 static var TEXT_PACKET : PacketCodecReference = PacketRegistry.register(
 	&"packet_name", PacketCodec.new([Codec.STRING, &"text"], TextPacket)
 	)
 ```
+<a id="pre-defined-packet-types"></a>
+## Pre-defined and Utility Packet Types
+
+The [`PacketRegistry`](#networking-class-packetregistry) class contains three packet types:
+- `bidi_disconnect_packet(reason:String)` : Generic reason-based disconnection packet. Sent when the peer disconnects from the server, or sent by a client when disconnecting.
+    <br><i class="note-indent">Note: Using `PacketCodecENetPeer.disconnect_client` will send the client this packet before disconnecting. Can be used as a "kick" packet.</i>
+- `bidi_custom_packet(data:Variant)` : Wrapper around [`Codec.VARIANT`](https://avetharun.github.io/docs/gdcodec/docs/codecs/#codec-type-variant), and [`var_to_bytes`](https://docs.godotengine.org/en/4.7/classes/class_@globalscope.html#class-globalscope-method-var-to-bytes). Sends arbitrary data to a peer.
+- `bidi_custom_with_objects_packet(data:Variant)` : Wrapper around [`Codec.VARIANT_WITH_OBJECTS`](https://avetharun.github.io/docs/gdcodec/docs/codecs/#codec-type-variant), and [`var_to_bytes_with_objects`](https://docs.godotengine.org/en/4.7/classes/class_@globalscope.html#class-globalscope-method-var-to-bytes-with-objects). Sends arbitrary data to a peer, including objects.
+    <br><i class="note-indent" style="color:red">Note: Disabled by default for security. Go to
+    <code class="language-plaintext highlighter-rouge" style="color:red">res://addons/gd_codec/networking/registry/PacketRegistry.gd</code>
+    and change
+    <code class="language-plaintext highlighter-rouge" style="color:red">EmptyCNetPacket.CODEC</code>
+    to
+    <code class="language-plaintext highlighter-rouge" style="color:red">BiDiCustomWithObjectsPacket.CODEC</code><br><i class="note-indent" style="color:red">For most cases, you will never EVER need to use this!</i></i>
+
