@@ -1,10 +1,20 @@
 <a id="page_top"></a>
-<style> .inline-heading {
-  display: inline; /* Or inline-block if you need top/bottom padding */
-  margin-right: 10px;
-  border-bottom: none;
-  text-decoration: none;
-}
+<style>
+    .inline-heading {
+        display: inline; /* Or inline-block if you need top/bottom padding */
+        margin-right: 10px;
+        border-bottom: none;
+        text-decoration: none;
+    }
+    .note-indent {
+        margin-left: 40px;
+    }
+    .large-hr {
+        height: 5px;
+        border: none;
+        background-color: #333;
+    }
+
 </style>
 # GDCodec / Networking using CNetPacket
 
@@ -43,7 +53,7 @@ For a `CNetPacket` to be valid, it must have a static field named `CODEC` of typ
 
 - `handle(peer: int) -> void`
 
-    Called when this packet has been recieved from a given peer.\
+    Called when this packet has been recieved from a given peer.
 <hr>
 
 <a id="networking-class-cnetpacket--fields"></a>
@@ -51,8 +61,17 @@ For a `CNetPacket` to be valid, it must have a static field named `CODEC` of typ
 
 - `packet_id : int`
     Represents the registered ID of this packet, using [`PacketRegistry.register`](#networking-class-packetregistry-register)
+<hr>
 
-<hr style="height: 5px; border: none; background-color: #333;">
+- `@abstract static CODEC : PacketCodecReference`
+    The Codec Encoder/Decoder for this packet. <br><i class="note-indent">Note: While this may not be an actual field on the [`CNetPacket`](#networking-class-cnetpacket) class, it is required for registration!</i>
+<hr>
+<a id="networking-class-cnetpacket--signals"></a>
+<h3>Signals</h3>
+
+- `packet_recieved(peer: int)`
+    Emitted when the packet is recieved from a given peer.
+<hr class="large-hr">
 
 <a id="creating-packet-types"></a>
 ## Creating Packet Types
