@@ -1,5 +1,7 @@
 <a id="page_top"></a>
+
 # Codec Class
+
 <b>The Codec class is the wrapper around encoding and decoding to and from buffers.</b><br>
 
 <a id="codec-links"></a>
