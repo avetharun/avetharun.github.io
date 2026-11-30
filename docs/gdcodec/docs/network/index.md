@@ -2,6 +2,8 @@
 <style> .inline-heading {
   display: inline; /* Or inline-block if you need top/bottom padding */
   margin-right: 10px;
+  border-bottom: none;
+  text-decoration: none;
 }
 </style>
 # GDCodec / Networking using CNetPacket
@@ -19,8 +21,8 @@
 <a id="networking-class-cnetpacket"></a>
 
 <h2 class="inline-heading">CNetPacket</h2>
-<h3 class="inline-heading"><a href="networking-class-cnetpacket--methods">Methods</a> | <a href="networking-class-cnetpacket--fields">Fields</a> | <a href="networking-class-cnetpacket--signals">Signals</a> <hr></h3>
-
+<h3 class="inline-heading"><a href="#networking-class-cnetpacket--methods">Methods</a> | <a href="#networking-class-cnetpacket--fields">Fields</a> | <a href="#networking-class-cnetpacket--signals">Signals</a></h3>
+<hr>
 <br>
 
 The `CNetPacket` class is the serializable wrapper around the packet networking system.
